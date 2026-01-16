@@ -4,9 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Expense Tracker</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%233b82f6'/><path d='M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.5-1.5H2V1.78a1.5 1.5 0 0 1 1.864-1.454L12.136.326zM14 3V1.78a.5.5 0 0 0-.621-.484L3.137 2.517c-.172.043-.306.17-.358.337A.5.5 0 0 0 3 3.5h11zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-13z' fill='white'/></svg>">
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        [data-bs-theme="dark"] {
+            --bs-body-bg: #0f172a;
+            --bs-body-color: #f1f5f9;
+            --bs-tertiary-bg: #1e293b;
+            --bs-border-color: #334155;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
         html, body {
             height: 100%;
         }
@@ -14,15 +31,8 @@
         body {
             display: flex;
             flex-direction: column;
-            transition: background-color 0.3s ease;
-        }
-
-        [data-bs-theme="light"] body {
-            background-color: #f8f9fa;
-        }
-
-        [data-bs-theme="dark"] body {
-            background-color: #121212;
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
         .content-wrapper {
@@ -31,41 +41,82 @@
 
         footer {
             flex-shrink: 0;
-            padding: 20px 0;
+            padding: 25px 0;
+            background: transparent;
         }
 
         .navbar {
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            padding: 15px 0;
-            transition: background-color 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: var(--glass-bg) !important;
+            border-bottom: 1px solid var(--bs-border-color) !important;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-text {
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -1px;
+            font-size: 1.4rem;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
         }
 
         #theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bs-tertiary-bg);
+            border: 1px solid var(--bs-border-color);
+            color: var(--bs-body-color);
             cursor: pointer;
-            font-size: 1.2rem;
-            border: none;
-            background: none;
-            transition: transform 0.3s ease;
+            transition: all 0.2s;
         }
 
             #theme-toggle:hover {
-                transform: rotate(20deg);
+                border-color: #3b82f6;
+                color: #3b82f6;
             }
     </style>
 </head>
 <body>
     <div class="content-wrapper">
         <header>
-            <nav class="navbar navbar-expand-sm border-bottom mb-3 bg-body-tertiary">
-                <div class="container">
-                    <a class="navbar-brand text-body" asp-controller="Expenses" asp-action="Index">EXPENSE TRACKER</a>
-
-                    <button id="theme-toggle" class="text-body" type="button" title="Toggle theme">
+            <nav class="navbar navbar-expand-sm mb-4">
+                <div class="container justify-content-between">
+                    <a class="navbar-brand" asp-controller="Expenses" asp-action="Index">
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-wallet2" viewBox="0 0 16 16">
+                                <path d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.5-1.5H2V1.78a1.5 1.5 0 0 1 1.864-1.454L12.136.326zM14 3V1.78a.5.5 0 0 0-.621-.484L3.137 2.517c-.172.043-.306.17-.358.337A.5.5 0 0 0 3 3.5h11zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-13z" />
+                            </svg>
+                        </div>
+                        <span class="logo-text">EXPENSE.</span>
+                    </a>
+                    <button id="theme-toggle" type="button">
                         <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
                     </button>
                 </div>
@@ -73,45 +124,38 @@
         </header>
 
         <div class="container">
-            <main role="main" class="pb-3">
+            <main role="main">
                 @RenderBody()
             </main>
         </div>
     </div>
 
-    <footer class="border-top text-muted bg-body-tertiary">
+    <footer>
         <div class="container text-center">
-            <span class="small">&copy; 2026 — <strong>Expense Tracker</strong></span>
+            <span class="small opacity-50">&copy; 2026 — EXPENSE TRACKER PRO</span>
         </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
         const themeToggle = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
-        const htmlElement = document.documentElement;
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        htmlElement.setAttribute('data-bs-theme', savedTheme);
-        updateIcon(savedTheme);
+        const html = document.documentElement;
+
+        const setSelection = (theme) => {
+            html.setAttribute('data-bs-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        };
+
+        const saved = localStorage.getItem('theme') || 'light';
+        setSelection(saved);
 
         themeToggle.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-bs-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-            htmlElement.setAttribute('data-bs-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateIcon(newTheme);
+            const current = html.getAttribute('data-bs-theme');
+            setSelection(current === 'light' ? 'dark' : 'light');
         });
-
-        function updateIcon(theme) {
-            if (theme === 'dark') {
-                themeIcon.classList.replace('bi-moon-stars-fill', 'bi-sun-fill');
-            } else {
-                themeIcon.classList.replace('bi-sun-fill', 'bi-moon-stars-fill');
-            }
-        }
     </script>
 </body>
 </html>

@@ -1,74 +1,123 @@
 ﻿@model IEnumerable<ExpenseTracker.Models.Expense>
 
 <style>
-    .table-container {
-        background-color: var(--bs-body-bg);
-        border-radius: 15px;
-        padding: 25px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        border: 1px solid var(--bs-border-color);
-    }
-
     .total-card {
-        background: linear-gradient(45deg, #2c3e50, #4ca1af);
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        border-radius: 24px;
+        padding: 40px;
         color: white;
-        border-radius: 15px;
-        padding: 30px;
-        margin-bottom: 25px;
+        margin-bottom: 35px;
+        position: relative;
+        overflow: hidden;
         border: none;
     }
 
-    .badge-category {
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        background-color: var(--bs-secondary-bg);
-        color: var(--bs-secondary-color);
+        .total-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+    .table-container {
+        background: var(--bs-tertiary-bg);
+        border-radius: 24px;
+        padding: 30px;
+        border: 1px solid var(--bs-border-color);
+        box-shadow: var(--card-shadow);
+    }
+
+    .btn-add {
+        border-radius: 14px;
+        padding: 12px 24px;
+        font-weight: 600;
+        background: #3b82f6;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+        .btn-add:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+    .table thead th {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        opacity: 0.6;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .badge-cat {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.8rem;
     }
 </style>
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold m-0 text-body">Dashboard</h2>
-        <a asp-action="Create" class="btn btn-primary px-4 py-2 shadow-sm" style="border-radius: 10px;">
-            <i class="bi bi-plus-lg me-1"></i> Add New
+<div class="py-2">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <h5 class="opacity-50 mb-1">Welcome back,</h5>
+            <h2 class="fw-bold mb-0">Your Finances</h2>
+        </div>
+        <a asp-action="Create" class="btn btn-primary btn-add">
+            <i class="bi bi-plus-circle-fill me-2"></i> New Entry
         </a>
     </div>
 
-    <div class="total-card shadow-lg">
-        <p class="mb-0 text-uppercase small opacity-75 fw-bold">Current Spending</p>
-        <h1 class="display-3 fw-bold mb-0">₱@Model.Sum(x => x.Amount).ToString("N2")</h1>
+    <div class="total-card shadow">
+        <div class="row align-items-center">
+            <div class="col-8">
+                <span class="text-uppercase small fw-bold opacity-75">Total Balance Spent</span>
+                <h1 class="display-3 fw-bold mt-2 mb-0">₱@Model.Sum(x => x.Amount).ToString("N2")</h1>
+            </div>
+            <div class="col-4 text-end">
+                <i class="bi bi-cpu opacity-25" style="font-size: 4rem;"></i>
+            </div>
+        </div>
     </div>
 
     <div class="table-container">
-        <table class="table align-middle">
-            <thead class="text-secondary small text-uppercase">
-                <tr>
-                    <th>Date</th>
-                    <th>Description</th>
-                    <th>Category</th>
-                    <th class="text-end">Amount</th>
-                    <th class="text-center">Action</th>
-                </tr>
-            </thead>
-            <tbody class="text-body">
-                @foreach (var item in Model)
-                {
+        <div class="table-responsive">
+            <table class="table table-borderless align-middle mb-0">
+                <thead>
                     <tr>
-                        <td class="small">@item.Date.ToString("MMM dd, yyyy")</td>
-                        <td class="fw-bold">@item.Description</td>
-                        <td><span class="badge-category">@item.Category</span></td>
-                        <td class="text-end fw-bold">₱@item.Amount.ToString("N2")</td>
-                        <td class="text-center">
-                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Remove this?')">
-                                <button type="submit" class="btn btn-link text-danger p-0 text-decoration-none small">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </form>
-                        </td>
+                        <th>Transaction Date</th>
+                        <th>Details</th>
+                        <th>Type</th>
+                        <th class="text-end">Amount</th>
+                        <th class="text-center">Manage</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr style="border-bottom: 1px solid var(--bs-border-color);">
+                            <td class="small opacity-75">@item.Date.ToString("MMM dd, yyyy")</td>
+                            <td class="fw-bold">@item.Description</td>
+                            <td><span class="badge-cat">@item.Category</span></td>
+                            <td class="text-end fw-bold text-primary">₱@item.Amount.ToString("N2")</td>
+                            <td class="text-center">
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Delete record?')">
+                                    <button type="submit" class="btn btn-sm text-danger opacity-50 hover-opacity-100">
+                                        <i class="bi bi-trash3-fill"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

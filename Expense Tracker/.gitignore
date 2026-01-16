@@ -1,0 +1,22 @@
+﻿# --- Visual Studio & .NET ---
+bin/
+obj/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# --- SQLite Temporary Files ---
+# IMPORTANT: We ignore the temp files but NOT the main .db file
+*.db-shm
+*.db-wal
+
+# --- Required for your Activity ---
+# By default, some gitignores hide .db files. 
+# We explicitly "un-ignore" it here so your professor can see it.
+!Expenses.db
+
+# --- Static Assets & Packages ---
+node_modules/
+.env
+.DS_Store
