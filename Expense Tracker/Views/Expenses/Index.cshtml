@@ -1,0 +1,74 @@
+﻿@model IEnumerable<ExpenseTracker.Models.Expense>
+
+<style>
+    .table-container {
+        background-color: var(--bs-body-bg);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: 1px solid var(--bs-border-color);
+    }
+
+    .total-card {
+        background: linear-gradient(45deg, #2c3e50, #4ca1af);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 25px;
+        border: none;
+    }
+
+    .badge-category {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        background-color: var(--bs-secondary-bg);
+        color: var(--bs-secondary-color);
+    }
+</style>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold m-0 text-body">Dashboard</h2>
+        <a asp-action="Create" class="btn btn-primary px-4 py-2 shadow-sm" style="border-radius: 10px;">
+            <i class="bi bi-plus-lg me-1"></i> Add New
+        </a>
+    </div>
+
+    <div class="total-card shadow-lg">
+        <p class="mb-0 text-uppercase small opacity-75 fw-bold">Current Spending</p>
+        <h1 class="display-3 fw-bold mb-0">₱@Model.Sum(x => x.Amount).ToString("N2")</h1>
+    </div>
+
+    <div class="table-container">
+        <table class="table align-middle">
+            <thead class="text-secondary small text-uppercase">
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody class="text-body">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="small">@item.Date.ToString("MMM dd, yyyy")</td>
+                        <td class="fw-bold">@item.Description</td>
+                        <td><span class="badge-category">@item.Category</span></td>
+                        <td class="text-end fw-bold">₱@item.Amount.ToString("N2")</td>
+                        <td class="text-center">
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Remove this?')">
+                                <button type="submit" class="btn btn-link text-danger p-0 text-decoration-none small">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

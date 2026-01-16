@@ -1,0 +1,103 @@
+﻿@model ExpenseTracker.Models.Expense
+
+@{
+    ViewData["Title"] = "Add Expense";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+
+    .card-header {
+        background: linear-gradient(45deg, #2c3e50, #000);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        padding: 20px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 12px;
+        border: 1px solid #dee2e6;
+    }
+
+        .form-control:focus {
+            border-color: #2c3e50;
+            box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.25);
+        }
+
+    .btn-modern {
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-save {
+        background-color: #2c3e50;
+        color: white;
+    }
+
+        .btn-save:hover {
+            background-color: #1a252f;
+            transform: translateY(-2px);
+            color: white;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg">
+                <div class="card-header text-center">
+                    <h4 class="mb-0">New Expense</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold text-secondary">Description</label>
+                            <input asp-for="Description" class="form-control" placeholder="What did you buy?" />
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Amount" class="form-label fw-bold text-secondary">Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0">₱</span>
+                                <input asp-for="Amount" class="form-control border-start-0" type="number" step="0.01" placeholder="0.00" />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label asp-for="Category" class="form-label fw-bold text-secondary">Category</label>
+                                <select asp-for="Category" class="form-select">
+                                    <option value="Food">Food</option>
+                                    <option value="Bills">Bills</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Fun">Fun</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="Date" class="form-label fw-bold text-secondary">Date</label>
+                                <input asp-for="Date" class="form-control" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-modern btn-save shadow-sm">Save Transaction</button>
+                            <a asp-action="Index" class="btn btn-modern btn-light text-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
